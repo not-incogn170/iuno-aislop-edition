@@ -11,3 +11,9 @@ A Whatsapp Bot, Obviously...
 2. Sticker Converter with audio support (experimental).
 3. Social media downloader e.g Facebook, Instagram, etc.
 4. and more... (find out yourself).
+
+## Setup
+
+Go to :
+- [English](https://github.com/not-incogn170/iuno-aislop-edition/blob/main/tutorial/INSTALL.md)
+- [Bahasa Indonesia](https://github.com/not-incogn170/iuno-aislop-edition/blob/main/tutorial/INSTALL.id.md)
