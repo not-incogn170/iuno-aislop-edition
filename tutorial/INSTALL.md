@@ -1,6 +1,6 @@
-# Iuno Scraper: Install Guide
+# Iuno Scraper: Setup by Cloning
 
-🌐 **Language:** English · [Bahasa Indonesia](INSTALL.id.md)
+🌐 **Language:** English · [Bahasa Indonesia](SETUP.id.md)
 
 ---
 
@@ -10,14 +10,21 @@
 - [Git](https://git-scm.com)
 - A WhatsApp account for the bot
 
-## 1. Get the code
+Check them:
 
 ```bash
-unzip Iuno.zip -d Iuno
-cd Iuno
+node -v
+git --version
 ```
 
-## 2. Install
+## 1. Clone the repository
+
+```bash
+git clone https://github.com/not-incogn170/iuno-aislop-edition.git
+cd iuno-aislop-edition
+```
+
+## 2. Install dependencies
 
 ```bash
 npm install
@@ -28,6 +35,8 @@ npm install
 ```bash
 cp .env.example .env
 ```
+
+On Windows (PowerShell): `copy .env.example .env`
 
 Open `.env` and fill in at least these two:
 
@@ -73,11 +82,22 @@ pm2 start index.js --name iuno
 pm2 save
 ```
 
+## Update later
+
+```bash
+git pull
+npm install
+pm2 restart iuno   # or stop the bot and run `npm start` again
+```
+
+Your `.env`, `auth/` and `data.json` are not tracked by Git, so updates won't overwrite them.
+
 ## Common problems
 
 | Problem | Fix |
 |---|---|
+| `git clone` fails | Check your internet connection and that the repository URL is correct and public |
+| `npm install` fails | Check that Node is 20+ and Git is installed, then retry |
 | `Logged out` message | Delete the `auth/` folder, run `npm start`, link again |
 | `Connection replaced` | The bot is already running somewhere else. Stop the other copy |
-| `npm install` fails | Check that Node is 20+ and Git is installed, then retry |
 | A command says "not set up" | Add its key to `.env` and restart |

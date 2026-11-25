@@ -1,6 +1,6 @@
-# Iuno Scraper: Panduan Instalasi
+# Iuno Scraper: Setup dengan Clone
 
-🌐 **Bahasa:** [English](INSTALL.md) · Bahasa Indonesia
+🌐 **Bahasa:** [English](SETUP.md) · Bahasa Indonesia
 
 ---
 
@@ -10,14 +10,21 @@
 - [Git](https://git-scm.com)
 - Akun WhatsApp untuk bot
 
-## 1. Ambil kodenya
+Cek dulu:
 
 ```bash
-unzip Iuno.zip -d Iuno
-cd Iuno
+node -v
+git --version
 ```
 
-## 2. Instal
+## 1. Clone repository
+
+```bash
+git clone https://github.com/not-incogn170/iuno-aislop-edition.git
+cd iuno-aislop-edition
+```
+
+## 2. Instal dependensi
 
 ```bash
 npm install
@@ -28,6 +35,8 @@ npm install
 ```bash
 cp .env.example .env
 ```
+
+Di Windows (PowerShell): `copy .env.example .env`
 
 Buka `.env` lalu isi minimal dua baris ini:
 
@@ -73,11 +82,22 @@ pm2 start index.js --name iuno
 pm2 save
 ```
 
+## Update nanti
+
+```bash
+git pull
+npm install
+pm2 restart iuno   # atau hentikan bot lalu jalankan `npm start` lagi
+```
+
+`.env`, `auth/`, dan `data.json` tidak dilacak Git, jadi update tidak akan menimpanya.
+
 ## Masalah umum
 
 | Masalah | Solusi |
 |---|---|
+| `git clone` gagal | Cek koneksi internet dan pastikan URL repository benar dan publik |
+| `npm install` gagal | Pastikan Node 20+ dan Git sudah terpasang, lalu coba lagi |
 | Pesan `Logged out` | Hapus folder `auth/`, jalankan `npm start`, tautkan lagi |
 | `Connection replaced` | Bot sedang jalan di tempat lain. Hentikan salah satunya |
-| `npm install` gagal | Pastikan Node 20+ dan Git sudah terpasang, lalu coba lagi |
 | Perintah bilang "not set up" | Isi kuncinya di `.env` lalu jalankan ulang bot |
