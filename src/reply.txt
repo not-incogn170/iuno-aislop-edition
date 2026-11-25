@@ -1,0 +1,735 @@
+## ============================================================
+##  BOT REPLY STYLE  (every message the bot sends lives here)
+##  - Format: a [key] line, then the text under it (can be many lines).
+##  - Lines that start with ## are comments and are not sent.
+##  - {prefix} always works. Other placeholders are listed per section.
+##  - Do not rename the [keys] or delete them, only change the text.
+##  - WhatsApp styling: *bold*  _italic_  ~strike~
+##  - Saved changes apply immediately, no restart needed.
+## ============================================================
+
+
+## ---------- search / details ----------
+
+[usage_manga]
+Usage: {prefix}m <title>
+Other source: {prefix}m komiku <title>
+
+[no_results]
+No results found.
+
+## {n} {title} {id} {status} {year}
+[search_item]
+{n}. *{title}*
+   ID: {id}
+   Status: {status} | Year: {year}
+
+## {list} = all search_item blocks, {source} = MangaDex / Komiku
+[search_results]
+*{source}*
+
+{list}
+
+Use {prefix}i <id>, {prefix}c <id> or {prefix}f add <id>
+
+[usage_info]
+Usage: {prefix}i <mangaId>
+IDs from Komiku start with kk:
+
+## {title} {authors} {status} {tags} {description}
+[manga_details]
+*{title}*
+Author: {authors}
+Status: {status}
+Tags: {tags}
+
+{description}
+
+## {id} {hint} (hint = the random_hint text, empty for !info)
+[manga_id]
+Manga ID:
+{id}
+
+{hint}
+
+## {id} {another}
+[random_hint]
+Chapters: {prefix}c {id}
+Another: {another}
+
+
+## ---------- copy buttons ----------
+
+[btn_footer]
+Tap a button to copy the ID
+
+[btn_footer_menu]
+Tap a category to open it
+
+[btn_menu_back]
+⬅️ Back
+
+[btn_menu_next]
+➡️ Next
+
+[btn_menu_first]
+↩️ First page
+
+## {page} {pages}
+[menu_page]
+_Page {page}/{pages}_
+
+[menu_missing]
+The menu file (src/menu.txt) is missing.
+
+[btn_copy_manga_id]
+Copy manga ID
+
+## {title}
+[btn_copy_title]
+Copy: {title}
+
+## {chapter} {title} {title_suffix} {id}
+[btn_copy_chapter]
+Copy ID: Ch. {chapter}
+
+
+## ---------- random / adult ----------
+
+[usage_random]
+Usage: {prefix}r | {prefix}r adult
+
+[adult_group]
+Adult mode is not available in group chats. Use a private chat.
+
+[adult_group_owner]
+Only a bot owner can switch adult mode on or off in a group chat.
+
+[adult_disabled]
+Adult mode is disabled by the bot operator.
+
+[adult_not_ready]
+Adult filters are not ready yet. Try again in a moment.
+
+[adult_need_on]
+Turn on adult mode first: {prefix}a on confirm
+
+[random_fail]
+Could not find a title this time. Try again.
+
+[adult_warning]
+Adult mode unlocks erotica/pornographic-rated titles. You must be 18+ (or the age of majority where you live) and it must be legal where you are. Send {prefix}a on confirm to enable.
+
+[adult_on]
+Adult mode ON.
+
+[adult_off]
+Adult mode OFF.
+
+## {state} = ON or OFF
+[adult_status]
+Adult mode: {state}
+Usage: {prefix}a on confirm | off
+
+
+## ---------- rate limit ----------
+
+## {seconds}
+[slow_down]
+Slow down a little. Try again in {seconds}s.
+
+
+## ---------- rule34 search (18+) ----------
+
+[usage_r34]
+Usage: {prefix}r34 <tag> [tag2 ...]
+Example: {prefix}r34 original solo (tags separated by a space, + or a comma; up to 6)
+Needs adult mode ({prefix}a on confirm). Tags that point at minors are always blocked.
+
+[r34_blocked]
+That search is not allowed.
+
+[r34_not_configured]
+rule34 search is not set up. The owner needs R34_API_KEY and R34_USER_ID in .env.
+
+[r34_none]
+No results for those tags.
+
+[r34_fail]
+Found results but could not download them. Try again.
+
+## {id} {score} {tags}
+[r34_caption]
+#{id} | score {score}
+{tags}
+
+
+## ---------- chapters / PDF ----------
+
+[usage_chapters]
+Usage: {prefix}c <mangaId> [lang] [page]
+
+[no_chapters]
+No chapters found for that language/page.
+
+## {chapter} {title} {title_suffix} (= " - Title" or empty) {id}
+[chapter_item]
+Ch. {chapter}{title_suffix}
+   ID: {id}
+
+## {list} {page} {pages}
+[chapters_list]
+{list}
+
+Page {page}/{pages}. Get a chapter with {prefix}p <id>
+
+
+[usage_pdf]
+Usage: {prefix}p <chapterId>
+
+## {total} {max}
+[pdf_too_long]
+Chapter has {total} pages, which is over the limit of {max}.
+
+## {total}
+[pdf_building]
+Building PDF ({total} pages), please wait...
+
+## {size}
+[usage_pdf_all]
+Usage: {prefix}pa <mangaId> [lang] [batch]
+Sends all chapters as PDFs, {size} per batch. Run it again with batch 2, 3... for the next ones.
+
+[batch_busy]
+A batch is already running in this chat. Please wait until it finishes.
+
+## {batch} {batches}
+[batch_out_of_range]
+Batch {batch} does not exist. There are only {batches} batches.
+
+## {batch} {batches} {count} {total}
+[batch_start]
+Batch {batch}/{batches}: sending {count} chapters ({total} chapters in total). This can take a few minutes...
+
+## {chapter} {total} {max}
+[batch_skip_long]
+Skipped chapter {chapter}: {total} pages is over the limit of {max}.
+
+## {chapter}
+[batch_chapter_fail]
+Could not send chapter {chapter}. Skipped it.
+
+## {batch} {batches} {id} {lang} {next}
+[batch_done_more]
+Batch {batch}/{batches} done. Next: {prefix}pa {id} {lang} {next}
+
+## {size}
+[btn_batch_all]
+Download all ({size} each)
+
+## {count}
+[btn_batch_next]
+Next {count} chapters
+
+## {batches}
+[batch_done_all]
+All {batches} batches done.
+
+
+## ---------- favorites ----------
+
+[usage_fav]
+Usage: {prefix}f add <mangaId> | remove <mangaId> | list
+
+[fav_empty]
+No favorites yet. Use {prefix}f add <mangaId>
+
+## {n} {title} {id}
+[fav_item]
+{n}. *{title}*
+   ID: {id}
+
+## {title}
+[fav_added]
+Added *{title}*. You'll be notified of new chapters (MangaDex: English).
+
+[fav_not_found]
+That manga is not in your favorites.
+
+## {title}
+[fav_removed]
+Removed *{title}*.
+
+## {manga} {chapter} {title} {title_suffix} {id}
+[new_chapter]
+New chapter for *{manga}*!
+Ch. {chapter}{title_suffix}
+PDF: {prefix}p {id}
+
+
+## ---------- MyAnimeList (anime / manga database, charts, news) ----------
+
+[mal_not_configured]
+The MyAnimeList commands are not set up yet. The owner needs to add a MAL_CLIENT_ID to .env (free at myanimelist.net/apiconfig).
+
+[mal_bad_key]
+MyAnimeList rejected the bot's Client ID. The owner should check MAL_CLIENT_ID in .env.
+
+[mal_query_short]
+MyAnimeList needs at least 3 characters to search.
+
+[usage_anime]
+Usage: {prefix}an <anime title or MAL id>
+Example: {prefix}an frieren
+
+[usage_manga_mal]
+Usage: {prefix}mg <manga title or MAL id>
+
+## {title} {original} {type} {episodes} {status} {aired} {season} {broadcast} {score} {rank} {popularity} {genres} {studios} {synopsis} {url} {id}
+[anime_details]
+*{title}*
+_{original}_
+Type: {type} | Episodes: {episodes} | {status}
+Aired: {aired}
+Season: {season}
+Broadcast: {broadcast}
+Score: {score} | Rank: {rank} | Popularity: {popularity}
+Genres: {genres}
+Studio: {studios}
+
+{synopsis}
+
+{url}
+
+## {title} {original} {type} {chapters} {volumes} {status} {published} {score} {rank} {popularity} {genres} {authors} {magazine} {synopsis} {url} {id}
+[mal_manga_details]
+*{title}*
+_{original}_
+Type: {type} | Chapters: {chapters} | Volumes: {volumes} | {status}
+Published: {published}
+Score: {score} | Rank: {rank} | Popularity: {popularity}
+Genres: {genres}
+Author: {authors}
+Magazine: {magazine}
+
+{synopsis}
+
+{url}
+
+## {list} = mal_other_item lines
+[mal_others]
+Other matches:
+{list}
+
+## {title} {score} {id} {cmd}
+[mal_other_item]
+- {title} (score {score}) | {prefix}{cmd} {id}
+
+[usage_top]
+Usage: {prefix}top anime|manga [filter]
+anime filters: airing, upcoming, popular, favorite, movie
+manga filters: manga, novels, oneshots, manhwa, manhua, popular, favorite
+No filter = highest rated.
+
+## {kind} {filter}
+[mal_top_title]
+Top {kind} ({filter})
+
+[usage_season]
+Usage: {prefix}season now | upcoming
+
+[mal_season_now]
+Most popular anime this season
+
+[mal_season_upcoming]
+Most popular anime next season
+
+[usage_schedule]
+Usage: {prefix}schedule [monday..sunday | today]
+Days and times are Japan time (JST), from MyAnimeList's broadcast data.
+
+## {day}
+[mal_schedule_title]
+Anime airing on {day} (Japan time)
+
+## {title} {list} {cmd}
+[mal_list]
+*{title}*
+
+{list}
+
+Details: {prefix}{cmd} <id>
+
+## {n} {title} {score} {id} {extra}
+[mal_list_item]
+{n}. *{title}*
+   Score {score} | id {id}
+   {extra}
+
+[news_unavailable]
+Could not load the MyAnimeList news feed right now. Try again later.
+
+## {keyword}
+[news_none]
+No recent MyAnimeList news mentions "{keyword}". The feed only holds the latest articles, so try {prefix}news for all of them.
+
+[news_heading]
+Latest MyAnimeList news
+
+## {keyword}
+[news_heading_keyword]
+MyAnimeList news: {keyword}
+
+## {heading} {list}
+[news_result]
+*{heading}*
+
+{list}
+
+## {title} {date} {excerpt} {url}
+[news_item]
+*{title}*
+{date}
+{excerpt}
+{url}
+
+## ---------- MAL watchlist ----------
+
+[usage_wl]
+Usage: {prefix}wl add [anime|manga] <title or MAL id> | remove [anime|manga] <id> | list
+You get a message when a watched title changes status, when a watched anime is scheduled to air today, and when MyAnimeList news mentions it.
+
+## {title}
+[wl_added_anime]
+Watching *{title}*. You'll be told on its broadcast day, on status changes and about MAL news.
+
+## {title}
+[wl_added_manga]
+Watching *{title}*. You'll be told about status changes and MAL news.
+
+## {max}
+[wl_limit]
+You can watch up to {max} titles. Remove one with {prefix}wl remove <id>
+
+[wl_empty]
+Your watchlist is empty. Use {prefix}wl add <title>
+
+## {n} {title} {kind} {id}
+[wl_item]
+{n}. *{title}* ({kind})
+   id: {id}
+
+[wl_not_found]
+That title is not in your watchlist. See {prefix}wl list
+
+## {title}
+[wl_removed]
+Stopped watching *{title}*.
+
+## {title} {time} {url}
+[wl_airing]
+*{title}* is scheduled to air today (broadcast {time} JST).
+{url}
+
+## {title} {from} {to} {url}
+[wl_status]
+*{title}* changed status: {from} -> {to}
+{url}
+
+## {title} {headline} {date} {excerpt} {url}
+[wl_news]
+MAL news mentioning *{title}*
+*{headline}* ({date})
+{excerpt}
+{url}
+
+## ---------- stickers ----------
+
+[sticker_usage]
+Send a picture, video or GIF with {prefix}st as the caption, or reply to one with {prefix}st.
+
+[sticker_working]
+Making your sticker, please wait...
+
+## {max} = longest allowed video in seconds
+[sticker_too_long]
+That video is too long. Use a clip of {max} seconds or less.
+
+[sticker_too_big]
+That file is too big to turn into a sticker. Try a shorter or smaller one.
+
+[sticker_download_fail]
+Could not download that media. It may have expired, so send it again.
+
+[sticker_not_ready]
+The sticker tool is not ready yet. Ask the bot owner to check the bot console.
+
+[sticker_fail]
+Could not make a sticker from that file.
+
+## {seconds} = longest sound clip
+[sts_usage]
+Sticker with sound:
+- Send a video that has sound with {prefix}sts as the caption (or reply to one).
+- Or send a picture with {prefix}sts as the caption while replying to an audio or voice note.
+The sound is cut to {seconds} seconds. Needs a recent WhatsApp; older versions show a normal sticker.
+
+[sts_need_picture]
+That is the sound, but I need a picture too. Send a picture with {prefix}sts as the caption while replying to the audio.
+
+[sts_need_audio]
+A picture alone has no sound. Reply to an audio or voice note while sending the picture with {prefix}sts, or use a video that has sound.
+
+[sts_no_audio]
+That video has no sound track. Use a video with sound, or use {prefix}st for a normal sticker.
+
+[sts_fail]
+Could not make a sticker with sound from that file.
+
+
+## ---------- downloader ----------
+
+[dlink_usage]
+Usage: {prefix}dlink <link>
+Sends links to the original media (full resolution) instead of the file. You can also reply to a link.
+
+[dlink_working]
+Looking up the download links...
+
+## {label} {url}
+[dlink_item]
+*{label}*
+{url}
+
+## {title} {list}
+[dlink_result]
+{title}{list}
+
+_Links stop working after a while. Some only open from the same network as this bot, so if one fails, use {prefix}dl instead._
+
+[dl_usage]
+Usage: {prefix}dl <link> (video) | {prefix}mp3 <link> (audio)
+You can also reply to a message that contains a link.
+
+[dl_unsupported]
+That site is not supported. Try YouTube, TikTok, Instagram, Facebook, X/Twitter, Reddit, Pinterest, SoundCloud, Vimeo, Threads, Twitch, Dailymotion, Snapchat or Bilibili.
+
+[dl_working]
+Downloading, please wait...
+
+[dl_busy]
+The bot is busy with other downloads. Try again in a minute.
+
+## {max_mb}
+[dl_too_big]
+That file is bigger than {max_mb} MB, which is the limit.
+
+## {max_min} {max_mb}
+[dl_unavailable]
+Could not get that media. It may be private, removed, need a login, be a live stream, be longer than {max_min} minutes or bigger than {max_mb} MB.
+
+[dl_bot_check]
+YouTube blocked the download from this server. Try again later or use another link.
+
+[dl_not_ready]
+The downloader is not ready yet. Ask the bot owner to check the bot console.
+
+[dl_bad_media]
+That media is in a format WhatsApp cannot play and it could not be converted. Try {prefix}dlink to get the original file.
+
+[dl_timeout]
+The download took too long and was stopped. Try a shorter video or try again later.
+
+[dl_rate_limited]
+The site is limiting downloads from this server right now. Try again in a few minutes.
+
+[dl_fail]
+Download failed. Check the link and try again.
+
+
+## ---------- misc ----------
+
+## {sender} {chat} {owner} (yes/no)
+[whoami]
+Sender: {sender}
+Chat: {chat}
+Owner: {owner}
+
+[blocked]
+That title is not available with your current content settings.
+
+[source_down]
+That manga site is not answering right now (it may be blocking the bot or have changed). Try again later or use another source.
+
+[manga_not_found]
+Not found. Check the ID or title and try again.
+
+[error_generic]
+Something went wrong. Check the ID/arguments and try again.
+
+
+## ---------- owner commands ----------
+
+[owner_only]
+Owner only.
+
+## {chats} {groups} {tracked} {banned} {mode} {adult_mode} + server info: {botUptime} {serverUptime} {os} {arch} {cores} {load} {ramUsed} {ramTotal} {ramPercent} {botMemory} {node}
+[stats]
+*Stats*
+Chats: {chats} ({groups} groups)
+Tracked manga: {tracked}
+Banned: {banned}
+Mode: {mode}
+Adult mode for users: {adult_mode}
+
+*Status*
+Bot uptime: {botUptime}
+Server uptime: {serverUptime}
+System: {os} {arch}, {cores} cores
+Load (1/5/15 min): {load}
+RAM: {ramUsed} / {ramTotal} ({ramPercent}%)
+Bot memory: {botMemory}
+Node: {node}
+
+## Shown to everybody by {prefix}up. Same placeholders as [stats]; keep it free of anything that identifies the server.
+[status]
+*Bot status*
+Online for: {botUptime}
+System: {os} {arch}, {cores} cores
+RAM: {ramUsed} / {ramTotal} ({ramPercent}%)
+Node: {node}
+
+[usage_broadcast]
+Usage: {prefix}bc <text>
+
+## {count}
+[broadcast_start]
+Broadcasting to {count} chats...
+
+## {text} (this is what the receivers get)
+[broadcast_msg]
+*Announcement*
+{text}
+
+## {ok} {count}
+[broadcast_done]
+Done: {ok}/{count} delivered.
+
+[usage_ban]
+Tag the member you want to ban, e.g. {prefix}b @user
+
+[ban_owner]
+You cannot ban an owner.
+
+## {number} (the banned number(s), comma-separated if you tagged several)
+[banned]
+Banned {number}.
+
+[usage_unban]
+Tag the member or type the number, e.g. {prefix}ub @user
+
+## {number}
+[unbanned]
+Unbanned {number}.
+
+## {list}
+[banlist]
+{list}
+
+[banlist_empty]
+Nobody is banned.
+
+## {mode}
+[mode_status]
+Mode: {mode}
+Usage: {prefix}md public|private
+
+## {mode}
+[mode_set]
+Bot is now {mode}.
+
+[toimg_usage]
+Reply to a sticker with {prefix}toimg to turn it into an image.
+
+[toimg_working]
+Converting your sticker, please wait...
+
+[toimg_animated]
+Animated stickers can't be converted yet. Reply to a normal (still) sticker.
+
+[toimg_fail]
+Could not turn that sticker into an image.
+
+## ---------- reverse image search (/sauce, /wait) ----------
+
+[sauce_usage]
+Find where a picture comes from. Send an anime frame, manga panel or doujin page with {prefix}sauce as the caption, or reply to one with {prefix}sauce.
+{prefix}sauce anime = anime frames only (trace.moe)
+{prefix}sauce manga = manga, doujin and artwork only (SauceNAO)
+No option = anime first, then manga if the anime match is weak.
+
+[sauce_working]
+Searching, please wait...
+
+[sauce_none]
+No match found. Try a clearer, uncropped picture without subtitles, logos or filters.
+
+[sauce_bad_image]
+That picture could not be searched. Try a different screenshot or a normal image file.
+
+[sauce_busy]
+The search service is busy or has hit its limit. Try again in a minute.
+
+[sauce_fail]
+Could not search for that file.
+
+## The manga search needs a free SauceNAO key in .env (SAUCENAO_API_KEY)
+[sauce_no_key]
+Manga and doujin search is not set up yet. The owner needs to add SAUCENAO_API_KEY to .env (free at saucenao.com).
+
+[sauce_partial]
+_The manga search failed, so only the anime result is shown._
+
+[sauce_adult_hidden]
+A match was found, but it is adult content.
+
+[sauce_adult_hidden_short]
+_Some adult results are hidden. Turn on adult mode to see them._
+
+[sauce_blocked]
+A match was found, but it cannot be shown.
+
+[sauce_anime_head]
+🎬 *Anime match*
+
+## {title} {episode} {at} {similarity} {details} = low-confidence warning + links
+[sauce_anime_item]
+*{title}*
+{episode} at {at}
+Match: {similarity}%
+{details}
+
+[sauce_episode]
+Episode {episode}
+
+[sauce_episode_unknown]
+Movie / episode unknown
+
+[sauce_low_confidence]
+⚠️ Low confidence, this may be the wrong anime.
+
+[sauce_link_anilist]
+AniList: {url}
+
+[sauce_link_mal]
+MyAnimeList: {url}
+
+[sauce_manga_head]
+📚 *Manga / artwork match*
+
+## {title} {part} {site} {creator} {similarity} {url}
+[sauce_manga_item]
+*{title}*{part}
+{site}{creator}
+Match: {similarity}%
+{url}

@@ -1,0 +1,181 @@
+## ============================================================
+##  MENU TEMPLATE  (sent when someone types /menu)
+##  - The menu has levels: main menu -> category -> sub-category.
+##  - Every category starts with a line
+##      @@ key | Button label
+##    A sub-category adds the key of its parent at the end:
+##      @@ key | Button label | parent
+##    Text above the first @@ line is the main menu. Keys: lowercase
+##    letters/digits, max 12 chars, "main" is reserved.
+##  - A category that has sub-categories shows its own text plus one
+##    button for each sub-category. One without sub-categories shows
+##    its text and a "Back" button.
+##  - No message has more than 3 buttons. When there are more
+##    categories than fit, the menu gets a Next button and pages.
+##  - /menu <key> (for example /menu mal) opens one category directly.
+##  - Lines that start with ## are comments and are not sent.
+##  - Placeholders: {prefix} {name} {role} {date} {time} {uptime} {mode}
+##                  {max_pdf}
+##  - Anything between <owner> and </owner> is shown to owners only.
+##  - WhatsApp styling: *bold*  _italic_  ~strike~  ```mono```
+##  - Saved changes apply immediately, no restart needed.
+## ============================================================
+╭──「 *Iuno Scraper* 」
+│ Hi {name}! 👋
+│ Role   : {role}
+│ Mode   : {mode}
+│ Uptime : {uptime}
+│ Date   : {date}
+╰──────────────
+
+╭──「 *Menu* 」
+│ Tap a category below, or type
+│ {prefix}mn <name>
+│ (manga, media, mal, settings)
+╰──────────────
+
+@@ manga | 📖 Manga
+╭──「 *Manga* 」
+│ Pick one:
+│ 🔎 Find & Read
+│   search, details, random, chapters, PDFs, 18+
+│   {prefix}mn find
+│ ⭐ Favorites
+│   new chapter alerts
+│   {prefix}mn fav
+╰──────────────
+
+@@ find | 🔎 Find & Read | manga
+╭──「 *Manga* 」
+│ {prefix}m <title>
+│   search MangaDex
+│ {prefix}m komiku <title>
+│   search Komiku (Indonesian)
+│ {prefix}i <mangaId>
+│   details + cover
+│ {prefix}r
+│   random manga (MangaDex)
+│ {prefix}r adult
+│   random 18+ manga (adult mode needed)
+╰──────────────
+
+╭──「 *Read* 」
+│ {prefix}c <mangaId> [lang] [page]
+│   list chapters
+│ {prefix}p <chapterId>
+│   read a chapter as one PDF (max {max_pdf} pages)
+│ {prefix}pa <mangaId> [lang] [batch]
+│   all chapters as PDFs, 5 per batch
+╰──────────────
+
+╭──「 *18+ search* 」
+│ {prefix}r34 <tags>
+│   rule34 search (adult mode needed)
+╰──────────────
+
+@@ fav | ⭐ Favorites | manga
+╭──「 *Favorites* 」
+│ {prefix}f add <mangaId>
+│ {prefix}f remove <mangaId>
+│ {prefix}f list
+│ _New English chapters are sent to you automatically._
+╰──────────────
+
+@@ media | ⬇️ Media
+╭──「 *Media* 」
+│ Pick one:
+│ ⬇️ Download
+│   video, audio and original links
+│   {prefix}mn dl
+│ 🖼 Sticker
+│   make a sticker from a picture or video,
+│   or turn a sticker back into an image
+│   {prefix}mn sticker
+│ 🔎 Find Source
+│   what anime / manga is this picture from?
+│   {prefix}mn sauce
+╰──────────────
+
+@@ dl | ⬇️ Download | media
+╭──「 *Download* 」
+│ {prefix}dl <link>
+│   video from YouTube, TikTok,
+│   Instagram, Facebook, X and more
+│ {prefix}mp3 <link>
+│   audio only (MP3)
+│ {prefix}dlink <link>
+│   links to the original, full resolution
+│ _You can also reply to a link._
+╰──────────────
+
+@@ sticker | 🖼 Sticker | media
+╭──「 *Sticker* 」
+│ {prefix}st
+│   send a picture, video or GIF with
+│   this as the caption, or reply to
+│   one with it. Makes a sticker.
+│ {prefix}sts
+│   sticker with sound: send a video that
+│   has sound with this as the caption, or
+│   a picture while replying to an audio
+│   or voice note
+│ {prefix}toimg
+│   reply to a sticker with this to get
+│   it back as an image (PNG)
+╰──────────────
+
+@@ sauce | 🔎 Find Source | media
+╭──「 *Find Source* 」
+│ {prefix}sauce  (or {prefix}wait)
+│   send a screenshot or panel with this
+│   as the caption, or reply to one.
+│   Anime frame: show, episode, time.
+│   Manga / doujin page: title and link.
+│ {prefix}sauce anime
+│   anime frames only
+│ {prefix}sauce manga
+│   manga, doujin and artwork only
+│ _Adult results need adult mode._
+╰──────────────
+
+@@ mal | 🎌 MyAnimeList
+╭──「 *MyAnimeList* 」
+│ {prefix}an <title or id>
+│   anime info: score, rank, episodes, studio
+│ {prefix}mg <title or id>
+│   manga info from MAL
+│ {prefix}top anime|manga [filter]
+│   charts (airing, upcoming, popular...)
+│ {prefix}season now | upcoming
+│   popular anime this / next season
+│ {prefix}schedule [day]
+│   anime airing on a weekday (JST)
+│ {prefix}news [keyword]
+│   latest MAL news, optionally filtered
+│ {prefix}wl add|remove|list
+│   watchlist: broadcast-day, status and news alerts
+╰──────────────
+
+@@ settings | ⚙️ Settings
+╭──「 *Settings* 」
+│ {prefix}a on confirm | off
+│   18+ content (groups: owner only, if enabled)
+│ {prefix}w
+│   show your sender ID
+│ {prefix}up
+│   bot uptime and server status
+│ {prefix}mn
+│   show this menu
+╰──────────────
+<owner>
+
+╭──「 *Owner* 」
+│ {prefix}s
+│   full stats and server info
+│ {prefix}bc <text>
+│ {prefix}b @user
+│ {prefix}ub @user
+│ {prefix}bl
+│ {prefix}md public|private
+╰──────────────
+</owner>
