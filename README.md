@@ -13,6 +13,12 @@ A Whatsapp Bot, Obviously...
 4. Anti-ban setup via .env file
 5. and more... (find out yourself).
 
+## Available on
+
+- Windows
+- Linux Panel 
+> as of termux, the sticker converter didn't work correctly caused by its FFMPEG module
+
 ## Setup
 
 Go to :
