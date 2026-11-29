@@ -1,5 +1,3 @@
-// /st: turns a picture, video or GIF into a sticker. /sts: the same, but the sticker plays a sound.
-// /toimg: turns a sticker back into an image
 const { makeSticker, makeAudioSticker, stickerToImage, MAX_VIDEO_SECONDS, MAX_AUDIO_SECONDS } = require('../../lib/sticker');
 const log = require('../../lib/log')('sticker');
 const { t } = require('../text');
@@ -35,7 +33,6 @@ module.exports = {
     }
   },
 
-  // Sticker with sound: a video that has sound, or a picture sent with the command while replying to an audio/voice note
   async sts(msg) {
     const visual = findStickerSource(msg.raw);
     const audio = findQuotedAudio(msg.raw);

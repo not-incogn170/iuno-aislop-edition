@@ -1,6 +1,3 @@
-// /sauce (also /wait): finds where a picture comes from.
-//   anime / hanime frame -> trace.moe (show, episode, timestamp)   manga / doujin panel -> SauceNAO (title, site, link)
-// Adult results follow the same rules as /r34 (adult mode needed, minor-related titles are never shown).
 const sauce = require('../../lib/sauce');
 const log = require('../../lib/log')('sauce');
 const { t } = require('../text');
@@ -44,7 +41,6 @@ function mangaBlock(results) {
   return `${t('sauce_manga_head')}\n\n${items.join('\n\n')}`;
 }
 
-// Drops adult results where adult mode is off, and minor-related ones everywhere
 function screen(results, adultOk) {
   let hiddenAdult = 0;
   let blocked = 0;
@@ -57,7 +53,6 @@ function screen(results, adultOk) {
 }
 
 module.exports = {
-  // /sauce [anime | manga]: send the picture with this as the caption, or reply to one
   async sauce(msg, args) {
     const mode = (args[0] || '').toLowerCase();
     if (mode && mode !== 'anime' && mode !== 'manga') return msg.reply(t('sauce_usage'));
@@ -86,7 +81,6 @@ module.exports = {
         try {
           anime = await sauce.traceMoe(await sauce.toJpeg(input, sauce.TRACE_MAX_WIDTH));
         } catch (e) {
-          // In auto mode a trace.moe problem is not fatal while SauceNAO can still try
           if (mode === 'anime' || !sauce.hasSauceKey() || e.tooBig) throw e;
           log.error('trace.moe failed, trying SauceNAO:', e.message);
         }
@@ -127,7 +121,6 @@ module.exports = {
     if (failure && !failure.tooBig) parts.push(t('sauce_partial'));
     const text = parts.join('\n\n');
 
-    // A short preview clip of the best anime match, never for adult titles
     const best = a.shown[0];
     if (best?.preview && !best.adult) {
       try {

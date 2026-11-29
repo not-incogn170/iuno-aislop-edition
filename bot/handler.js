@@ -1,4 +1,3 @@
-// Handles one incoming message: who sent it, are they allowed, rate limit, then run the command.
 const antiban = require('../lib/antiban');
 const log = require('../lib/log')('handler');
 const commands = require('./commands');
@@ -11,7 +10,6 @@ const { send, sendButtons, sendAudioSticker } = require('./send');
 const { unwrap, textOf } = require('./messages');
 const { commandFromButton } = require('./buttons');
 
-// The sender's ids. Group messages and LID accounts keep the phone number in different fields.
 function senderIds(m) {
   const k = m.key;
   if (k.fromMe) return [state.sock.user?.id];
@@ -19,9 +17,7 @@ function senderIds(m) {
   return [k.remoteJid, k.remoteJidAlt, k.senderPn, k.participantPn];
 }
 
-// The `msg` object commands work with
 function buildContext(m, { from, sender, isOwner, body }) {
-  // A tapped button's response can't be quoted reliably, so replies to it are sent unquoted
   const quoted = commandFromButton(unwrap(m.message)) ? undefined : m;
   return {
     from,
@@ -42,7 +38,6 @@ async function handleMessage(m) {
   if (!body.startsWith(PREFIX)) return;
   const from = m.key.remoteJid;
 
-  // Commands typed from the bot's own number only work if that number is an owner
   if (m.key.fromMe && !isOwnerId(state.sock.user?.id)) return;
 
   const ids = senderIds(m).filter(Boolean);

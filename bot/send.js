@@ -1,10 +1,8 @@
-// Sending messages: text, media and tap buttons.
 const state = require('./state');
 const antiban = require('../lib/antiban');
 const log = require('../lib/log')('send');
 const { t } = require('./text');
 
-// Media to send: { mimetype, data (base64), filename }
 class MessageMedia {
   constructor(mimetype, data, filename) {
     this.mimetype = mimetype;
@@ -13,7 +11,6 @@ class MessageMedia {
   }
 }
 
-// opts: { caption, asSticker, sendMediaAsDocument }. `quoted` is the message to reply to.
 async function send(jid, content, opts = {}, quoted) {
   const { sock } = state;
   const options = quoted ? { quoted } : {};
@@ -30,10 +27,6 @@ async function send(jid, content, opts = {}, quoted) {
   return sock.sendMessage(jid, { document: buf, mimetype: content.mimetype, fileName: content.filename || 'file', caption: opts.caption }, options);
 }
 
-// Sends `text` with up to 5 buttons ({ label, value, run? }). `footer` replaces the default footer text.
-// A button copies `value`; with run: true, tapping it sends `value` back as a command.
-// These are WhatsApp's unofficial "cta_copy" and "quick_reply" buttons. Some clients don't show them,
-// so the text should also hold the IDs. If the buttons fail, plain text is sent instead.
 async function sendButtons(jid, text, items, quoted, footer) {
   const { sock, baileys } = state;
   if (!baileys?.generateWAMessageFromContent || !items.length) return send(jid, text, {}, quoted);
@@ -75,10 +68,6 @@ async function sendButtons(jid, text, items, quoted, footer) {
   }
 }
 
-// Sends a sticker that plays a sound: a StickerMessage that carries an AudioMessage (WhatsApp's "audio sticker").
-// pack: { sticker (WebP), audio (OGG/Opus), seconds, audioMime } from lib/sticker.makeAudioSticker.
-// Baileys has no helper for this, so the two media are uploaded and joined by hand, then relayed.
-// Older WhatsApp apps show it as a plain sticker.
 async function sendAudioSticker(jid, pack, quoted) {
   const { sock, baileys } = state;
   const { prepareWAMessageMedia, generateWAMessageFromContent } = baileys || {};

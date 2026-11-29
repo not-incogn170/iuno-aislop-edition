@@ -1,4 +1,3 @@
-// /f add | remove | list: favorites get a message when a new chapter comes out
 const sources = require('../../lib/sources');
 const { t } = require('../text');
 const { db, saveDb, userOf } = require('../db');
@@ -6,10 +5,9 @@ const { ratingsFor, trackingRatings } = require('../access');
 
 async function add(msg, user, id) {
   const manga = await sources.getManga(id, ratingsFor(msg));
-  id = manga.id; // the id as the source reports it
+  id = manga.id;
   user.favs[id] = manga.title;
   if (!db.manga[id]) {
-    // remember the latest chapter now, so old chapters aren't announced as new
     const latest = await sources.getLatestChapter(id, 'en', trackingRatings());
     db.manga[id] = { lastChapterId: latest?.id ?? null, rating: manga.contentRating };
   }
@@ -21,7 +19,7 @@ async function remove(msg, user, id) {
   if (!user.favs[id]) return msg.reply(t('fav_not_found'));
   const title = user.favs[id];
   delete user.favs[id];
-  if (!Object.values(db.users).some((u) => u.favs[id])) delete db.manga[id]; // nobody follows it anymore
+  if (!Object.values(db.users).some((u) => u.favs[id])) delete db.manga[id];
   saveDb();
   await msg.reply(t('fav_removed', { title }));
 }

@@ -1,4 +1,3 @@
-// Wraps a MyAnimeList command: replies nicely when MAL_CLIENT_ID is missing or MAL rejects it.
 const mal = require('../lib/mal');
 const { t } = require('./text');
 

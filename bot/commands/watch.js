@@ -1,5 +1,3 @@
-// /wl add | remove | list: watched MyAnimeList titles get a message on a status change,
-// on an anime's broadcast day, and when MAL news mentions them
 const mal = require('../../lib/mal');
 const { t } = require('../text');
 const { db, saveDb, userOf } = require('../db');
@@ -34,7 +32,7 @@ async function remove(msg, user, args) {
   if (!key) return msg.reply(t('wl_not_found'));
   const title = user.watch[key];
   delete user.watch[key];
-  if (!Object.values(db.users).some((u) => u.watch?.[key])) delete db.mal[key]; // nobody watches it anymore
+  if (!Object.values(db.users).some((u) => u.watch?.[key])) delete db.mal[key];
   saveDb();
   await msg.reply(t('wl_removed', { title }));
 }

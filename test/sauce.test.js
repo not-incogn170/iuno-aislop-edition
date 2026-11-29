@@ -1,4 +1,3 @@
-// Offline tests for /sauce: trace.moe and SauceNAO replies are faked, frame extraction uses the real ffmpeg.
 const test = require('node:test');
 const assert = require('node:assert');
 const Module = require('module');
@@ -14,7 +13,7 @@ Module._load = function (req, ...rest) { return req === 'axios' ? fakeAxios : re
 const sauce = require('../lib/sauce');
 const { works } = require('../lib/deps');
 
-const TINY_WEBP = Buffer.from('UklGRiQAAABXRUJQVlA4TBcAAAAvP8ALAAdQjyLXo/8BICH8Xy9G9D/1AwA=', 'base64'); // 64x48 still image
+const TINY_WEBP = Buffer.from('UklGRiQAAABXRUJQVlA4TBcAAAAvP8ALAAdQjyLXo/8BICH8Xy9G9D/1AwA=', 'base64');
 
 test('traceMoe: parses matches, flags weak ones, sends the key header', async () => {
   process.env.TRACEMOE_API_KEY = 'k123';
@@ -27,7 +26,7 @@ test('traceMoe: parses matches, flags weak ones, sends the key header', async ()
     ] },
   });
   const r = await sauce.traceMoe(Buffer.from('jpg'));
-  assert.strictEqual(r.length, 2); // 0.5 dropped
+  assert.strictEqual(r.length, 2);
   assert.deepStrictEqual([r[0].title, r[0].at, r[0].reliable, r[0].malId], ['Show', '2:05', true, 2]);
   assert.deepStrictEqual([r[1].reliable, r[1].adult, r[1].episode], [false, true, null]);
   assert.strictEqual(calls.at(-1).cfg.headers['x-trace-key'], 'k123');

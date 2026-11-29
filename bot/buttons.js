@@ -1,6 +1,3 @@
-// Reads button taps. A tapped button comes back as a response message that holds the button's id,
-// and WhatsApp uses a different shape depending on the client, so all of them are checked.
-// Only the batch download command and the menu (categories and pages) are accepted, so a forged response can't run anything else.
 const { PREFIX } = require('./config');
 const log = require('../lib/log')('buttons');
 
@@ -23,7 +20,6 @@ function buttonIdOf(msg) {
   );
 }
 
-// The command a tapped button stands for (e.g. "/pa <id> en 2"), or '' if `msg` isn't a button tap
 function commandFromButton(msg) {
   if (!msg) return '';
   const id = buttonIdOf(msg).trim();

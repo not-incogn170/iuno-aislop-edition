@@ -1,5 +1,3 @@
-// makeSticker / makeAudioSticker / sendAudioSticker against a stand-in for @boruto_vk7/stickengine v4
-// (the real package needs npm install). Checks how the bot talks to the engine and handles what comes back.
 const test = require('node:test');
 const assert = require('node:assert');
 const Module = require('module');

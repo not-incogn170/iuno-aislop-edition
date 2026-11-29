@@ -1,9 +1,3 @@
-// Every hour: checks each watched MyAnimeList title and tells the people watching it about
-//   - a status change (not yet aired -> airing -> finished, publishing -> hiatus ...)
-//   - an anime's broadcast day: "scheduled to air today" once the MAL broadcast time (Japan time) has passed
-//   - MAL news whose headline mentions the title
-// MAL API v2 has no episode list, so the broadcast reminder follows MAL's weekly schedule and
-// can't know about a skipped week.
 const mal = require('../lib/mal');
 const antiban = require('../lib/antiban');
 const log = require('../lib/log')('watchtracker');
@@ -14,7 +8,7 @@ const { WATCH_CHECK_INTERVAL_MS } = require('./config');
 const { db, saveDb } = require('./db');
 
 const MAX_NEWS_PER_CHECK = 3;
-const REMIND_WINDOW_MIN = 6 * 60; // a broadcast older than this is not announced as "today"
+const REMIND_WINDOW_MIN = 6 * 60;
 const SEEN_KEEP = 30;
 
 const toMinutes = (hhmm) => {
@@ -22,15 +16,12 @@ const toMinutes = (hhmm) => {
   return Number.isFinite(h) && Number.isFinite(m) ? h * 60 + m : null;
 };
 
-// Is this anime's broadcast time today (Japan time) already past? Returns minutes since broadcast, or null.
 function sinceBroadcast(entry, jst) {
   if (entry.kind !== 'anime' || entry.rawStatus !== 'currently_airing' || entry.broadcastDay !== jst.day) return null;
   const start = toMinutes(entry.broadcastTime);
   return start != null && jst.minutes >= start ? jst.minutes - start : null;
 }
 
-// What to remember about a title right now, so old news and a broadcast that already happened aren't announced.
-// ready=false means the news feed was unreachable; the checker then sets the baseline silently on its first run.
 async function snapshot(entry) {
   const jst = mal.jstNow();
   let seenNews = [];
@@ -57,7 +48,7 @@ async function checkTitle(key, feed) {
   if (!entry) return;
 
   const jst = mal.jstNow();
-  const announce = known.ready && known.status !== undefined; // older saved entries and failed baselines are set silently
+  const announce = known.ready && known.status !== undefined;
   const messages = [];
 
   const statusChanged = known.status !== undefined && known.status !== entry.rawStatus;
@@ -84,7 +75,6 @@ async function checkTitle(key, feed) {
     }
   }
 
-  // save first, so a failed send never repeats the same announcement forever
   known.title = entry.title;
   known.status = entry.rawStatus;
   if (matches) known.seenNews = [...new Set([...(known.seenNews || []), ...matches.map((n) => n.url)])].slice(-SEEN_KEEP);
@@ -106,7 +96,7 @@ async function checkWatched() {
     try {
       feed = await mal.getFeed(true);
     } catch (err) {
-      log.error('news feed failed:', err.message); // status and broadcast checks still run
+      log.error('news feed failed:', err.message);
     }
     for (const key of Object.keys(db.mal || {})) {
       try {

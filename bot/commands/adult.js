@@ -1,4 +1,3 @@
-// 18+ features: /a switches adult mode, /r34 searches rule34.xxx
 const { searchRule34, downloadPost } = require('../../lib/rule34');
 const log = require('../../lib/log')('adult');
 const { t } = require('../text');
@@ -8,13 +7,12 @@ const { isGroup, adultGroupsOk, adultRefusal } = require('../access');
 const { MessageMedia } = require('../send');
 
 module.exports = {
-  // /a [on confirm | off]
   async a(msg, args) {
     const jid = msg.from;
     if (!ALLOW_ADULT && !msg.isOwner) return msg.reply(t('adult_disabled'));
     if (isGroup(jid)) {
       if (!adultGroupsOk()) return msg.reply(t('adult_group'));
-      if (!msg.isOwner) return msg.reply(t('adult_group_owner')); // one switch affects everyone in the group
+      if (!msg.isOwner) return msg.reply(t('adult_group_owner'));
     }
 
     const user = userOf(jid);
@@ -33,7 +31,6 @@ module.exports = {
     await msg.reply(t('adult_status', { state: user.adult ? 'ON' : 'OFF' }));
   },
 
-  // /r34 <tags>: same gates as /r adult, plus a hard filter on anything minor-related (see lib/rule34.js)
   async r34(msg, args) {
     if (!args.length) return msg.reply(t('usage_r34'));
     const refusal = adultRefusal(msg.from, msg.isOwner);

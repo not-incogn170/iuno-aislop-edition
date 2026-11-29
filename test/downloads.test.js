@@ -1,5 +1,3 @@
-// Offline tests for /dl and /dlink: format checks, conversion to WhatsApp-safe files, link picking.
-// Conversion tests need ffmpeg on the system and are skipped without it.
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
@@ -78,7 +76,6 @@ test('prepareMedia: WebM/VP9 becomes MP4/H.264 and audio becomes MP3 (needs ffmp
     const audio = await prepareMedia(fs.readFileSync(m4a), 'audio');
     assert.strictEqual(sniff(audio.buf), 'mp3');
 
-    // a video asked for as audio, and audio asked for as video, are refused instead of sent broken
     await assert.rejects(prepareMedia(fs.readFileSync(m4a), 'video'), { badMedia: true });
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });

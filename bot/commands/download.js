@@ -1,4 +1,3 @@
-// Media downloads: /dl video, /mp3 audio, /dlink links to the original
 const { download, getLinks, isSupported, MAX_MINUTES, MAX_BYTES } = require('../../lib/downloader');
 const log = require('../../lib/log')('download');
 const { t } = require('../text');
@@ -6,9 +5,8 @@ const { MessageMedia } = require('../send');
 const { findUrl } = require('../messages');
 
 const MAX_MB = MAX_BYTES / 1024 / 1024;
-const INLINE_VIDEO_BYTES = 16 * 1024 * 1024; // WhatsApp plays larger videos unreliably, so they go as a file
+const INLINE_VIDEO_BYTES = 16 * 1024 * 1024;
 
-// Replies for the downloader's known problems. Returns false for any other error.
 async function replyKnownError(msg, e) {
   if (e.busy) await msg.reply(t('dl_busy'));
   else if (e.tooBig) await msg.reply(t('dl_too_big', { max_mb: MAX_MB }));
@@ -22,7 +20,6 @@ async function replyKnownError(msg, e) {
   return true;
 }
 
-// Shared by all three commands: find and check the link, run `work`, handle errors
 async function withUrl(msg, args, { usage, working, work }) {
   const url = findUrl(msg.raw, args.join(' '));
   if (!url) return msg.reply(t(usage));
@@ -53,7 +50,6 @@ module.exports = {
   dl: sendFile('video'),
   mp3: sendFile('audio'),
 
-  // Links to the original (full resolution) media instead of a file
   dlink: (msg, args) =>
     withUrl(msg, args, {
       usage: 'dlink_usage',

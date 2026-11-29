@@ -1,9 +1,7 @@
-// Offline tests for the source layer: ids, dispatch, content rules. No network and no cheerio needed.
 const test = require('node:test');
 const assert = require('node:assert');
 const Module = require('module');
 
-// Dependencies that may not be installed yet (npm install) are replaced by an inert stub: these tests never call them.
 const realResolve = Module._resolveFilename;
 Module._resolveFilename = function (req, ...rest) {
   try {
@@ -25,7 +23,7 @@ test('classifyGenres: adult, suggestive, blocked', () => {
   assert.strictEqual(common.classifyGenres(['Hentai']).contentRating, 'pornographic');
   assert.strictEqual(common.classifyGenres(['smut']).contentRating, 'pornographic');
   assert.strictEqual(common.classifyGenres(['Shotacon']).blocked, true);
-  assert.strictEqual(common.classifyGenres(['Shounen']).blocked, false); // not "shota"
+  assert.strictEqual(common.classifyGenres(['Shounen']).blocked, false);
 });
 
 test('chapter ids carry their manga', () => {
@@ -53,7 +51,6 @@ test('parseSearchArgs', () => {
     ['komiku', 'one piece']
   );
   assert.strictEqual(sources.parseSearchArgs(['kk', 'berserk']).source.key, 'komiku');
-  // a lone source name is a title, not a source
   assert.deepStrictEqual([sources.parseSearchArgs(['komiku']).source.key, sources.parseSearchArgs(['komiku']).query], ['mangadex', 'komiku']);
   assert.strictEqual(sources.parseSearchArgs(['naruto']).query, 'naruto');
 });
@@ -68,7 +65,6 @@ test('search on scraped sources drops disallowed and blocked titles, prefixes id
     if (id === 'c') return { id, title: 'C', contentRating: 'pornographic', authors: [], tags: [] };
     return { id, title: 'A', contentRating: 'safe', authors: [], tags: [] };
   };
-  // sources enforce the rating inside getManga; emulate that for 'c'
   const real = komiku.getManga;
   komiku.getManga = async (id, ratings) => {
     const m = await real(id, ratings);
@@ -78,7 +74,6 @@ test('search on scraped sources drops disallowed and blocked titles, prefixes id
   try {
     const out = await sources.search(komiku, 'x', SAFE_RATINGS);
     assert.deepStrictEqual(out.map((m) => m.id), ['kk:a']);
-    // all failing for a real error surfaces that error
     komiku.getManga = async () => { throw fail('sourceDown'); };
     await assert.rejects(sources.search(komiku, 'x', SAFE_RATINGS), (e) => e.sourceDown);
   } finally {

@@ -1,4 +1,3 @@
-// Offline tests for /r34 tag handling and the request that is sent (HTTP is faked).
 const test = require('node:test');
 const assert = require('node:assert');
 const Module = require('module');
@@ -27,6 +26,6 @@ test('searchRule34 sends only the user tags, and still filters blocked results',
   const ok = (id, tags) => ({ id, file_url: `https://api-cdn.rule34.xxx/images/${id}.jpg`, tags, score: 1 });
   fakeData = [ok(1, 'a b original'), ok(2, 'a b young'), ok(3, 'a b teen_titans'), ok(4, 'a b solo')];
   const posts = await r34.searchRule34('a b', 10);
-  assert.strictEqual(lastParams.tags, 'a b'); // no "-loli -shota ..." padding
+  assert.strictEqual(lastParams.tags, 'a b');
   assert.deepStrictEqual(posts.map((p) => String(p.id)).sort(), ['1', '4']);
 });

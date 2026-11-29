@@ -1,4 +1,3 @@
-// Helpers that build manga replies, shared by several commands. They take the normalized shapes from lib/sources.
 const { downloadBuffer } = require('../lib/pdf');
 const { t } = require('./text');
 const { MessageMedia } = require('./send');
@@ -10,7 +9,6 @@ const chapterVars = (c) => ({
   id: c.id,
 });
 
-// Manga details with the cover (when it can be fetched) and a copy-ID button
 async function sendMangaDetails(msg, manga, hint = '') {
   const caption = t('manga_details', {
     title: manga.title,
@@ -26,7 +24,7 @@ async function sendMangaDetails(msg, manga, hint = '') {
       const { buf, mime } = await downloadBuffer(manga.cover.url, manga.cover.headers);
       await msg.reply(new MessageMedia(mime, buf.toString('base64')), { caption });
       sent = true;
-    } catch {} // no cover: send the text alone
+    } catch {}
   }
   if (!sent) await msg.reply(caption);
   await msg.replyWithButtons(t('manga_id', { id: manga.id, hint }), [{ label: t('btn_copy_manga_id'), value: manga.id }]);

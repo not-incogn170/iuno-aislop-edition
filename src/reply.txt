@@ -625,6 +625,33 @@ You cannot ban an owner.
 [banned]
 Banned {number}.
 
+[usage_kick]
+Tag the member you want to remove, or reply to their message, e.g. {prefix}k @user
+
+[kick_group_only]
+This command only works in a group chat.
+
+[kick_not_admin]
+I can't remove anyone because I am not an admin in this group. Make the bot an admin first.
+
+[kick_owner]
+You cannot kick an owner.
+
+[kick_self]
+I won't kick myself.
+
+## {number}
+[kick_not_member]
+{number} is not in this group.
+
+## {number} (the removed number(s), comma-separated if you tagged several)
+[kicked]
+Removed {number} from the group.
+
+## {number}
+[kick_failed]
+Could not remove {number}. They may be the group creator or already gone.
+
 [usage_unban]
 Tag the member or type the number, e.g. {prefix}ub @user
 

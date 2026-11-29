@@ -1,4 +1,3 @@
-// The WhatsApp connection: log in (QR code or pairing code), reconnect when it drops, pass messages on.
 const qrcode = require('qrcode-terminal');
 const silentLogger = require('../lib/silentLogger');
 const antiban = require('../lib/antiban');
@@ -8,7 +7,6 @@ const { AUTH_DIR, PAIRING_PHONE } = require('./config');
 const { handleMessage } = require('./handler');
 const { startUpdates, stopUpdates } = require('./updates');
 
-// Baileys may be CJS or ESM depending on the version; a dynamic import handles both
 async function loadBaileys() {
   const mod = await import('@lyncxteams/baileys');
   const lib = mod.useMultiFileAuthState ? mod : mod.default;
@@ -38,7 +36,6 @@ function handleClose(lastDisconnect, DisconnectReason, reconnect) {
   if (code === DisconnectReason.loggedOut) {
     log.info(`Logged out. Delete the ${AUTH_DIR} folder and restart to log in again.`);
   } else if (code === DisconnectReason.connectionReplaced) {
-    // Reconnecting would start a tug-of-war with the other session, which WhatsApp treats as abuse
     log.info('Connection replaced: this number is open somewhere else. Stop the other session, then restart the bot.');
   } else {
     const wait = code === DisconnectReason.restartRequired ? 1000 : antiban.reconnectDelay();
@@ -61,7 +58,7 @@ async function startSock() {
     syncFullHistory: false,
     markOnlineOnConnect: false,
   });
-  antiban.guardSocket(sock); // all sends go through the anti-spam queue
+  antiban.guardSocket(sock);
   state.sock = sock;
   state.baileys = lib;
 
@@ -82,7 +79,7 @@ async function startSock() {
     if (type !== 'notify') return;
     for (const m of messages) {
       if (!m.message || m.key.remoteJid === 'status@broadcast') continue;
-      if (antiban.isStale(m)) continue; // backlog from while the bot was offline
+      if (antiban.isStale(m)) continue;
       if (!m.key.fromMe) antiban.readLater(sock, m.key);
       handleMessage(m).catch((e) => log.error('message handler crashed:', e.stack || e.message));
     }

@@ -1,5 +1,3 @@
-// Checks every 30 minutes whether a favorited manga (any source) has a new chapter and tells the people following it.
-// Also starts the MyAnimeList watchlist checker (see watchtracker.js).
 const sources = require('../lib/sources');
 const antiban = require('../lib/antiban');
 const log = require('../lib/log')('updates');
@@ -11,7 +9,6 @@ const { db, saveDb } = require('./db');
 const { ratingOk, trackingRatings } = require('./access');
 const { chapterVars } = require('./format');
 const { startWatchTracker, stopWatchTracker } = require('./watchtracker');
-
 
 async function notifyFollowers(mangaId, chapter) {
   for (const [jid, user] of Object.entries(db.users)) {
@@ -29,7 +26,7 @@ async function checkManga(mangaId) {
   log.info(`new chapter for ${mangaId}: ${latest.id}`);
   db.manga[mangaId].lastChapterId = latest.id;
   saveDb();
-  if (previousId) await notifyFollowers(mangaId, latest); // no previous chapter means it was just added
+  if (previousId) await notifyFollowers(mangaId, latest);
 }
 
 let checking = false;
@@ -43,7 +40,7 @@ async function checkUpdates() {
       } catch (err) {
         log.error(`check failed for ${mangaId}:`, err.message);
       }
-      await sleep(sources.checkDelayMs(mangaId)); // stay well under each site's rate limits
+      await sleep(sources.checkDelayMs(mangaId));
     }
   } finally {
     checking = false;

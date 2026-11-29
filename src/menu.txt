@@ -175,6 +175,8 @@
 │ {prefix}bc <text>
 │ {prefix}b @user
 │ {prefix}ub @user
+│ {prefix}k @user
+│   remove from group (bot must be admin)
 │ {prefix}bl
 │ {prefix}md public|private
 ╰──────────────

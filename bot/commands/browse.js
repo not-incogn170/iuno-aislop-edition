@@ -1,4 +1,3 @@
-// Finding manga: /m search, /i details, /r random (MangaDex only), /c chapter list. Ids may belong to any source (see lib/sources).
 const { SAFE_RATINGS, ADULT_RATINGS } = require('../../lib/mangadex');
 const sources = require('../../lib/sources');
 const { t } = require('../text');
@@ -7,7 +6,6 @@ const { adultRefusal, ratingsFor } = require('../access');
 const { chapterVars, sendMangaDetails } = require('../format');
 
 module.exports = {
-  // /m [source] <title>: source is mangadex (default) or komiku
   async m(msg, args) {
     const { source, query } = sources.parseSearchArgs(args);
     if (!query) return msg.reply(t('usage_manga'));
@@ -26,7 +24,6 @@ module.exports = {
     await sendMangaDetails(msg, await sources.getManga(args[0], ratingsFor(msg)));
   },
 
-  // /r, or /r adult for 18+ titles
   async r(msg, args) {
     const mode = (args[0] || '').toLowerCase();
     if (mode && mode !== 'adult') return msg.reply(t('usage_random'));
@@ -41,7 +38,6 @@ module.exports = {
     await sendMangaDetails(msg, manga, t('random_hint', { id: manga.id, another: `${PREFIX}r${adult ? ' adult' : ''}` }));
   },
 
-  // /c <mangaId> [lang] [page]
   async c(msg, args) {
     if (!args[0]) return msg.reply(t('usage_chapters'));
     const lang = args[1] || 'en';

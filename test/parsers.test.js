@@ -1,5 +1,3 @@
-// Parser tests against saved HTML. Need cheerio (npm install); skipped without it.
-// When a site changes its markup, save a real page over the fixture and fix the selectors in lib/sources/*.js.
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');

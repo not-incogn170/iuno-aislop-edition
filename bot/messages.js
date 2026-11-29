@@ -1,9 +1,7 @@
-// Reading incoming WhatsApp messages: text, links and media.
 const { commandFromButton } = require('./buttons');
 
 const URL_RE = /https?:\/\/[^\s<>"']+/i;
 
-// Messages can be wrapped (disappearing, view-once, document with caption)
 function unwrap(message) {
   let msg = message;
   for (let i = 0; i < 4 && msg; i++) {
@@ -21,13 +19,11 @@ function unwrap(message) {
 const captionOf = (msg) =>
   msg?.conversation || msg?.extendedTextMessage?.text || msg?.imageMessage?.caption || msg?.videoMessage?.caption || '';
 
-// The text of a message. A tapped button counts as the command it stands for.
 function textOf(m) {
   const msg = unwrap(m.message);
   return commandFromButton(msg) || captionOf(msg) || msg?.documentMessage?.caption || '';
 }
 
-// The link typed after the command, or the one in the message the command replies to
 function findUrl(raw, typed) {
   const quoted = unwrap(raw.message)?.extendedTextMessage?.contextInfo?.quotedMessage;
   const text = [typed, quoted && captionOf(unwrap(quoted))].find((s) => s && URL_RE.test(s));
@@ -46,8 +42,6 @@ function mediaIn(message) {
   return null;
 }
 
-// Media sent with the command, or in the message the command replies to.
-// The `message` in the result is shaped for Baileys' downloadMediaMessage.
 function findStickerSource(m) {
   const own = mediaIn(m.message);
   if (own) return { ...own, message: m };
@@ -64,7 +58,6 @@ function findStickerSource(m) {
   };
 }
 
-// The audio (or voice note) the command replies to
 function findQuotedAudio(m) {
   const ctx = unwrap(m.message)?.extendedTextMessage?.contextInfo;
   const quoted = ctx?.quotedMessage && unwrap(ctx.quotedMessage);
@@ -78,7 +71,6 @@ function findQuotedAudio(m) {
   };
 }
 
-// The sticker the command replies to (stickers can't carry a caption, so replying is the only way)
 function findQuotedSticker(m) {
   const ctx = unwrap(m.message)?.extendedTextMessage?.contextInfo;
   const quoted = ctx?.quotedMessage && unwrap(ctx.quotedMessage);

@@ -1,4 +1,3 @@
-// Downloads the media of a message found with findStickerSource().
 const silentLogger = require('../lib/silentLogger');
 const state = require('./state');
 

@@ -1,4 +1,3 @@
-// Reply and menu texts from src/*.txt, with {prefix} always filled in.
 const templates = require('../lib/templates');
 const { PREFIX } = require('./config');
 
