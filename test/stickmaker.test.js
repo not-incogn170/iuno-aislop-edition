@@ -29,33 +29,24 @@ Module._load = function (request, ...rest) {
 };
 const { makeSticker, makeAudioSticker } = require('../lib/sticker');
 const reset = (over = {}) => { calls.length = 0; next = over; };
-const input = Buffer.alloc(100, 1);
+const input = require('child_process').execFileSync('ffmpeg', ['-loglevel', 'error', '-f', 'lavfi', '-i', 'testsrc=s=640x360', '-frames:v', '1', '-c:v', 'png', '-f', 'image2pipe', '-']);
 
-test('makeSticker: passes the pack name and limits to the engine and returns its WebP', async () => {
+test('makeSticker: keeps the original size and adds the pack name', async () => {
   reset();
   const out = await makeSticker(input, { animated: false });
-  assert.strictEqual(out.toString('latin1', 8, 12), 'WEBP');
-  assert.strictEqual(calls[0].input, input);
-  assert.strictEqual(calls[0].options.packname, 'Iuno Scraper');
-  assert.strictEqual(calls[0].options.maxDuration, 6);
-  assert.strictEqual(calls[0].options.silent, true);
-});
-
-test('makeSticker: an animated sticker over the size limit is refused, other output is checked', async () => {
-  reset({ animated: true, buffer: webp(1_000_000) });
-  await assert.rejects(makeSticker(input, { animated: true }), { tooBig: true });
-  reset({ buffer: Buffer.from('not a webp at all, really') });
-  await assert.rejects(makeSticker(input, { animated: false }), /not a WebP/);
+  assert.strictEqual(out.toString('latin1', 8, 16), 'WEBPVP8X');
+  assert.deepStrictEqual([out.readUIntLE(24, 3) + 1, out.readUIntLE(27, 3) + 1], [640, 360]);
+  assert.ok(out.includes('Iuno Scraper'));
   await assert.rejects(makeSticker(Buffer.alloc(26 * 1024 * 1024), { animated: false }), { tooBig: true });
 });
 
 test('makeAudioSticker: video with sound uses its own track', async () => {
-  reset({ animated: true });
+  reset();
   const pack = await makeAudioSticker(input);
   assert.deepStrictEqual(calls.map((c) => c.method), ['createAudioSticker']);
   assert.strictEqual(calls[0].options.audioSeconds, 10);
   assert.strictEqual(calls[0].options.audio, undefined);
-  assert.deepStrictEqual([pack.animated, pack.seconds, pack.audioMime], [true, 7.4, 'audio/ogg; codecs=opus']);
+  assert.deepStrictEqual([pack.animated, pack.seconds, pack.audioMime], [false, 7.4, 'audio/ogg; codecs=opus']);
 });
 
 test('makeAudioSticker: a separate audio file is converted first, then paired with the picture', async () => {

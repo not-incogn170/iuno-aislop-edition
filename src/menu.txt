@@ -179,5 +179,7 @@
 │   remove from group (bot must be admin)
 │ {prefix}bl
 │ {prefix}md public|private
+│ {prefix}update
+│   git pull and restart
 ╰──────────────
 </owner>

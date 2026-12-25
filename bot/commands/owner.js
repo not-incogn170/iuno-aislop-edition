@@ -6,6 +6,8 @@ const { db, saveDb } = require('../db');
 const { idDigits, isGroup, isOwnerId } = require('../access');
 const { unwrap } = require('../messages');
 const { getServerInfo } = require('../../lib/sysinfo');
+const selfupdate = require('../../lib/selfupdate');
+const log = require('../../lib/log')('owner');
 
 const ownerOnly = (handler) => (msg, args) => (msg.isOwner ? handler(msg, args) : msg.reply(t('owner_only')));
 const idsOf = (p) => [p.id, p.lid, p.jid, p.phoneNumber, p.phone_number].filter(Boolean);
@@ -53,6 +55,25 @@ async function kickMembers(msg) {
   if (kicked.length) lines.push(t('kicked', { number: kicked.join(', ') }));
   lines.push(...skipped);
   await msg.reply(lines.join('\n'));
+}
+
+let updating = false;
+async function updateBot(msg) {
+  if (updating) return msg.reply(t('update_busy'));
+  updating = true;
+  try {
+    await msg.reply(t('update_start'));
+    const result = await selfupdate.update();
+    if (!result.updated) return await msg.reply(t('update_none'));
+    const auto = selfupdate.canRestart();
+    await msg.reply(t(auto ? 'update_restart' : 'update_manual', result));
+    if (auto) selfupdate.restart();
+  } catch (e) {
+    log.error('update failed:', e.message);
+    await msg.reply(t('update_fail', { error: e.message.slice(-600) }));
+  } finally {
+    updating = false;
+  }
 }
 
 const modeName = () => (db.settings.public ? 'public' : 'private');
@@ -120,4 +141,6 @@ module.exports = {
   }),
 
   k: ownerOnly(kickMembers),
+
+  update: ownerOnly(updateBot),
 };

@@ -573,6 +573,28 @@ Something went wrong. Check the ID/arguments and try again.
 [owner_only]
 Owner only.
 
+[update_start]
+Checking for updates...
+
+[update_busy]
+An update is already running.
+
+[update_none]
+Already up to date.
+
+## {from} {to}
+[update_restart]
+Updated {from} → {to}. Restarting...
+
+## {from} {to}
+[update_manual]
+Updated {from} → {to}. Restart the bot manually to apply it.
+
+## {error}
+[update_fail]
+Update failed:
+{error}
+
 ## {chats} {groups} {tracked} {banned} {mode} {adult_mode} + server info: {botUptime} {serverUptime} {os} {arch} {cores} {load} {ramUsed} {ramTotal} {ramPercent} {botMemory} {node}
 [stats]
 *Stats*
