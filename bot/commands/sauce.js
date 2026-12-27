@@ -58,8 +58,8 @@ module.exports = {
     if (mode && mode !== 'anime' && mode !== 'manga') return msg.reply(t('sauce_usage'));
     const source = findStickerSource(msg.raw);
     if (!source) return msg.reply(t('sauce_usage'));
-    if (mode === 'manga' && !sauce.hasSauceKey()) return msg.reply(t('sauce_no_key'));
-    if (Number(source.node.fileLength || 0) > MAX_MEDIA_BYTES) return msg.reply(t('sticker_too_big'));
+    if (mode === 'manga' && !sauce.hasSauceKey()) return msg.fail(t('sauce_no_key'));
+    if (Number(source.node.fileLength || 0) > MAX_MEDIA_BYTES) return msg.fail(t('sticker_too_big'));
     await msg.status(t('sauce_working'));
 
     let input;
@@ -67,7 +67,7 @@ module.exports = {
       input = await downloadMedia(source);
     } catch (e) {
       log.error('could not download the media:', e.message);
-      return msg.reply(t('sticker_download_fail'));
+      return msg.fail(t('sticker_download_fail'));
     }
 
     const adultOk = adultRefusal(msg.from, msg.isOwner) === null;
@@ -101,13 +101,13 @@ module.exports = {
 
     if (!a.shown.length && !m.shown.length) {
       if (failure) {
-        if (failure.tooBig) return msg.reply(t('sticker_too_big'));
-        if (failure.busy) return msg.reply(t('sauce_busy'));
-        if (failure.badImage) return msg.reply(t('sauce_bad_image'));
-        if (failure.notConfigured) return msg.reply(t('sauce_no_key'));
+        if (failure.tooBig) return msg.fail(t('sticker_too_big'));
+        if (failure.busy) return msg.fail(t('sauce_busy'));
+        if (failure.badImage) return msg.fail(t('sauce_bad_image'));
+        if (failure.notConfigured) return msg.fail(t('sauce_no_key'));
         if (failure.sourceDown) throw failure;
         log.error('sauce failed:', failure.stack || failure.message);
-        return msg.reply(t('sauce_fail'));
+        return msg.fail(t('sauce_fail'));
       }
       if (hidden.hiddenAdult) return msg.reply(`${t('sauce_adult_hidden')}\n${t(adultRefusal(msg.from, msg.isOwner))}`);
       if (hidden.blocked) return msg.reply(t('sauce_blocked'));

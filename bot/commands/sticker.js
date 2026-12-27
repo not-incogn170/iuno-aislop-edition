@@ -19,17 +19,17 @@ module.exports = {
       input = await downloadMedia(source);
     } catch (e) {
       log.error('could not download the media:', e.message);
-      return msg.reply(t('sticker_download_fail'));
+      return msg.fail(t('sticker_download_fail'));
     }
 
     try {
       const webp = await makeSticker(input, { animated: source.animated });
       await msg.reply(new MessageMedia('image/webp', webp.toString('base64')), { asSticker: true });
     } catch (e) {
-      if (e.tooBig) return msg.reply(t('sticker_too_big'));
-      if (e.notReady) return msg.reply(t('sticker_not_ready'));
+      if (e.tooBig) return msg.fail(t('sticker_too_big'));
+      if (e.notReady) return msg.fail(t('sticker_not_ready'));
       log.error('sticker failed:', e.stack || e.message);
-      await msg.reply(t('sticker_fail'));
+      await msg.fail(t('sticker_fail'));
     }
   },
 
@@ -51,18 +51,18 @@ module.exports = {
       audioBuf = audio ? await downloadMedia(audio) : undefined;
     } catch (e) {
       log.error('could not download the media:', e.message);
-      return msg.reply(t('sticker_download_fail'));
+      return msg.fail(t('sticker_download_fail'));
     }
 
     try {
       const pack = await makeAudioSticker(visualBuf, { audio: audioBuf });
       await msg.replyAudioSticker(pack);
     } catch (e) {
-      if (e.noAudio) return msg.reply(t('sts_no_audio'));
-      if (e.tooBig) return msg.reply(t('sticker_too_big'));
-      if (e.notReady) return msg.reply(t('sticker_not_ready'));
+      if (e.noAudio) return msg.fail(t('sts_no_audio'));
+      if (e.tooBig) return msg.fail(t('sticker_too_big'));
+      if (e.notReady) return msg.fail(t('sticker_not_ready'));
       log.error('audio sticker failed:', e.stack || e.message);
-      await msg.reply(t('sts_fail'));
+      await msg.fail(t('sts_fail'));
     }
   },
 
@@ -77,17 +77,17 @@ module.exports = {
       input = await downloadMedia(source);
     } catch (e) {
       log.error('could not download the sticker:', e.message);
-      return msg.reply(t('sticker_download_fail'));
+      return msg.fail(t('sticker_download_fail'));
     }
 
     try {
       const png = await stickerToImage(input);
       await msg.reply(new MessageMedia('image/png', png.toString('base64')));
     } catch (e) {
-      if (e.tooBig) return msg.reply(t('sticker_too_big'));
-      if (e.notReady) return msg.reply(t('sticker_not_ready'));
+      if (e.tooBig) return msg.fail(t('sticker_too_big'));
+      if (e.notReady) return msg.fail(t('sticker_not_ready'));
       log.error('toimg failed:', e.stack || e.message);
-      await msg.reply(t('toimg_fail'));
+      await msg.fail(t('toimg_fail'));
     }
   },
 };

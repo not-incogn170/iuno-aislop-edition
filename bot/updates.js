@@ -47,11 +47,25 @@ async function checkUpdates() {
   }
 }
 
+// tells the chat that ran the update command that the bot is back
+async function sendUpdateNotice() {
+  const notice = db.settings.updateNotice;
+  if (!notice) return;
+  delete db.settings.updateNotice;
+  saveDb();
+  try {
+    await state.sock.sendMessage(notice.jid, { text: t('update_done', notice) });
+  } catch (e) {
+    log.error('could not send the update notice:', e.message);
+  }
+}
+
 let timer;
 const startUpdates = () => {
   clearInterval(timer);
   timer = setInterval(checkUpdates, UPDATE_CHECK_INTERVAL_MS);
   startWatchTracker();
+  sendUpdateNotice();
 };
 const stopUpdates = () => {
   clearInterval(timer);

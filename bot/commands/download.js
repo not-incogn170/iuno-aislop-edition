@@ -8,14 +8,14 @@ const MAX_MB = MAX_BYTES / 1024 / 1024;
 const INLINE_VIDEO_BYTES = 16 * 1024 * 1024;
 
 async function replyKnownError(msg, e) {
-  if (e.busy) await msg.reply(t('dl_busy'));
-  else if (e.tooBig) await msg.reply(t('dl_too_big', { max_mb: MAX_MB }));
-  else if (e.botCheck) await msg.reply(t('dl_bot_check'));
-  else if (e.unavailable) await msg.reply(t('dl_unavailable', { max_min: MAX_MINUTES, max_mb: MAX_MB }));
-  else if (e.notReady) await msg.reply(t('dl_not_ready'));
-  else if (e.badMedia) await msg.reply(t('dl_bad_media'));
-  else if (e.timeout) await msg.reply(t('dl_timeout'));
-  else if (e.rateLimited) await msg.reply(t('dl_rate_limited'));
+  if (e.busy) await msg.fail(t('dl_busy'));
+  else if (e.tooBig) await msg.fail(t('dl_too_big', { max_mb: MAX_MB }));
+  else if (e.botCheck) await msg.fail(t('dl_bot_check'));
+  else if (e.unavailable) await msg.fail(t('dl_unavailable', { max_min: MAX_MINUTES, max_mb: MAX_MB }));
+  else if (e.notReady) await msg.fail(t('dl_not_ready'));
+  else if (e.badMedia) await msg.fail(t('dl_bad_media'));
+  else if (e.timeout) await msg.fail(t('dl_timeout'));
+  else if (e.rateLimited) await msg.fail(t('dl_rate_limited'));
   else return false;
   return true;
 }
@@ -31,7 +31,7 @@ async function withUrl(msg, args, { usage, working, work }) {
   } catch (e) {
     if (await replyKnownError(msg, e)) return;
     log.error(`failed for ${url}:`, e.stderr || e.stack || e.message);
-    await msg.reply(t('dl_fail'));
+    await msg.fail(t('dl_fail'));
   }
 }
 

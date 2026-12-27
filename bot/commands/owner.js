@@ -67,10 +67,15 @@ async function updateBot(msg) {
     if (!result.updated) return await msg.reply(t('update_none'));
     const auto = selfupdate.canRestart();
     await msg.reply(t(auto ? 'update_restart' : 'update_manual', result));
-    if (auto) selfupdate.restart();
+    if (auto) {
+      // remembered on disk so the restarted bot can report back
+      db.settings.updateNotice = { jid: msg.from, ...result };
+      saveDb();
+      selfupdate.restart();
+    }
   } catch (e) {
     log.error('update failed:', e.message);
-    await msg.reply(t('update_fail', { error: e.message.slice(-600) }));
+    await msg.fail(t('update_fail', { error: e.message.slice(-600) }));
   } finally {
     updating = false;
   }

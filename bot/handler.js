@@ -27,7 +27,7 @@ function buildContext(m, { from, sender, isOwner, body }) {
     name: m.pushName || '',
     raw: m,
     mentions: unwrap(m.message)?.extendedTextMessage?.contextInfo?.mentionedJid || [],
-    ...replier(from, quoted),
+    ...replier(from, quoted, m.key),
   };
 }
 
@@ -70,13 +70,13 @@ async function handleMessage(m) {
     await handler(msg, args);
     log.debug(`${PREFIX}${command} done in ${Date.now() - startedAt}ms`);
   } catch (err) {
-    if (err.blocked) return msg.reply(t('blocked'));
+    if (err.blocked) return msg.fail(t('blocked'));
     if (err.sourceDown || err.notFound) {
       log.error(`${PREFIX}${command} failed:`, err.message);
-      return msg.reply(t(err.notFound ? 'manga_not_found' : 'source_down'));
+      return msg.fail(t(err.notFound ? 'manga_not_found' : 'source_down'));
     }
     log.error(`${PREFIX}${command} failed:`, err.response?.data || err.stack || err.message);
-    await msg.reply(t('error_generic'));
+    await msg.fail(t('error_generic'));
   }
 }
 
