@@ -60,7 +60,7 @@ module.exports = {
     if (!source) return msg.reply(t('sauce_usage'));
     if (mode === 'manga' && !sauce.hasSauceKey()) return msg.reply(t('sauce_no_key'));
     if (Number(source.node.fileLength || 0) > MAX_MEDIA_BYTES) return msg.reply(t('sticker_too_big'));
-    await msg.reply(t('sauce_working'));
+    await msg.status(t('sauce_working'));
 
     let input;
     try {

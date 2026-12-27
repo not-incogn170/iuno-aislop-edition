@@ -12,7 +12,7 @@ module.exports = {
     if (source.type === 'video' && (source.node.seconds || 0) > MAX_VIDEO_SECONDS) {
       return msg.reply(t('sticker_too_long', { max: MAX_VIDEO_SECONDS }));
     }
-    await msg.reply(t('sticker_working'));
+    await msg.status(t('sticker_working'));
 
     let input;
     try {
@@ -42,7 +42,7 @@ module.exports = {
     if (visual.type === 'video' && (visual.node.seconds || 0) > MAX_VIDEO_SECONDS) {
       return msg.reply(t('sticker_too_long', { max: MAX_VIDEO_SECONDS }));
     }
-    await msg.reply(t('sticker_working'));
+    await msg.status(t('sticker_working'));
 
     let visualBuf;
     let audioBuf;
@@ -70,7 +70,7 @@ module.exports = {
     const source = findQuotedSticker(msg.raw);
     if (!source) return msg.reply(t('toimg_usage'));
     if (source.animated) return msg.reply(t('toimg_animated'));
-    await msg.reply(t('toimg_working'));
+    await msg.status(t('toimg_working'));
 
     let input;
     try {

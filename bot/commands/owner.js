@@ -62,7 +62,7 @@ async function updateBot(msg) {
   if (updating) return msg.reply(t('update_busy'));
   updating = true;
   try {
-    await msg.reply(t('update_start'));
+    await msg.status(t('update_start'));
     const result = await selfupdate.update();
     if (!result.updated) return await msg.reply(t('update_none'));
     const auto = selfupdate.canRestart();
@@ -99,7 +99,7 @@ module.exports = {
     if (!text) return msg.reply(t('usage_broadcast'));
 
     const targets = Object.keys(db.users);
-    await msg.reply(t('broadcast_start', { count: targets.length }));
+    await msg.status(t('broadcast_start', { count: targets.length }));
     let ok = 0;
     for (const jid of targets) {
       try {

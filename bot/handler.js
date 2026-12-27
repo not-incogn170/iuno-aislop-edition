@@ -6,7 +6,7 @@ const { t } = require('./text');
 const { PREFIX } = require('./config');
 const { db, saveDb, userOf } = require('./db');
 const { idDigits, isOwnerId, isGroup } = require('./access');
-const { send, sendButtons, sendAudioSticker } = require('./send');
+const { replier } = require('./send');
 const { unwrap, textOf } = require('./messages');
 const { commandFromButton } = require('./buttons');
 
@@ -27,9 +27,7 @@ function buildContext(m, { from, sender, isOwner, body }) {
     name: m.pushName || '',
     raw: m,
     mentions: unwrap(m.message)?.extendedTextMessage?.contextInfo?.mentionedJid || [],
-    reply: (content, opts) => send(from, content, opts, quoted),
-    replyWithButtons: (text, items, footer) => sendButtons(from, text, items, quoted, footer),
-    replyAudioSticker: (pack) => sendAudioSticker(from, pack, quoted),
+    ...replier(from, quoted),
   };
 }
 

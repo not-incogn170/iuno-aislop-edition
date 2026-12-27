@@ -58,7 +58,7 @@ module.exports = {
     await sources.assertChapterAllowed(args[0], ratingsFor(msg));
     const { urls, headers } = await sources.getChapterPages(args[0]);
     if (urls.length > MAX_PDF_PAGES) return msg.reply(t('pdf_too_long', { total: urls.length, max: MAX_PDF_PAGES }));
-    await msg.reply(t('pdf_building', { total: urls.length }));
+    await msg.status(t('pdf_building', { total: urls.length }));
     await msg.reply(pdfMedia(await buildPdf(urls, headers), `chapter-${sources.fileTag(args[0]).slice(0, 24)}.pdf`), asDocument);
   },
 

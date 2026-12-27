@@ -570,6 +570,9 @@ Something went wrong. Check the ID/arguments and try again.
 
 ## ---------- owner commands ----------
 
+[done]
+Done ✅
+
 [owner_only]
 Owner only.
 

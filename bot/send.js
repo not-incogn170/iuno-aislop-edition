@@ -86,4 +86,40 @@ async function sendAudioSticker(jid, pack, quoted) {
   return antiban.enqueue(sock, jid, { sticker: pack.sticker }, () => sock.relayMessage(jid, msg.message, { messageId: msg.key.id }));
 }
 
-module.exports = { MessageMedia, send, sendButtons, sendAudioSticker };
+// WhatsApp refuses edits after about 15 minutes
+const EDIT_WINDOW_MS = 14 * 60 * 1000;
+
+// The reply methods of one command. After status(), the next text reply replaces
+// the status message; media can't, so it is sent and the status changes to "done".
+function replier(jid, quoted) {
+  let pending = null;
+
+  const take = () => {
+    const current = pending;
+    pending = null;
+    return current && Date.now() - current.at < EDIT_WINDOW_MS ? current : null;
+  };
+  const edit = (status, text) => state.sock.sendMessage(jid, { text, edit: status.key });
+  const thenDone = async (sending) => {
+    const result = await sending();
+    const status = take();
+    if (status) await edit(status, t('done')).catch((e) => log.error('could not edit the status:', e.message));
+    return result;
+  };
+
+  return {
+    async status(text) {
+      const sent = await send(jid, text, {}, quoted);
+      pending = sent?.key ? { key: sent.key, at: Date.now() } : null;
+    },
+    reply(content, opts) {
+      if (typeof content !== 'string') return thenDone(() => send(jid, content, opts, quoted));
+      const status = take();
+      return status ? edit(status, content) : send(jid, content, opts, quoted);
+    },
+    replyWithButtons: (text, items, footer) => thenDone(() => sendButtons(jid, text, items, quoted, footer)),
+    replyAudioSticker: (pack) => thenDone(() => sendAudioSticker(jid, pack, quoted)),
+  };
+}
+
+module.exports = { MessageMedia, send, sendButtons, sendAudioSticker, replier };

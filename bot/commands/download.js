@@ -25,7 +25,7 @@ async function withUrl(msg, args, { usage, working, work }) {
   if (!url) return msg.reply(t(usage));
   if (!isSupported(url)) return msg.reply(t('dl_unsupported'));
 
-  await msg.reply(t(working));
+  await msg.status(t(working));
   try {
     await work(url);
   } catch (e) {
