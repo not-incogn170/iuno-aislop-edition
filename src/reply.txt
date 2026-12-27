@@ -69,16 +69,6 @@ Tap a category to open it
 [btn_menu_back]
 ⬅️ Back
 
-[btn_menu_next]
-➡️ Next
-
-[btn_menu_first]
-↩️ First page
-
-## {page} {pages}
-[menu_page]
-_Page {page}/{pages}_
-
 [menu_missing]
 The menu file (src/menu.txt) is missing.
 
@@ -602,21 +592,20 @@ Update failed:
 
 ## {chats} {groups} {tracked} {banned} {mode} {adult_mode} + server info: {botUptime} {serverUptime} {os} {arch} {cores} {load} {ramUsed} {ramTotal} {ramPercent} {botMemory} {node}
 [stats]
-*Stats*
-Chats: {chats} ({groups} groups)
-Tracked manga: {tracked}
-Banned: {banned}
-Mode: {mode}
-Adult mode for users: {adult_mode}
+=== *Stats* ===
+Chats         : {chats} ({groups} groups)
+Tracked manga : {tracked}
+Banned        : {banned}
+Mode          : {mode}
+Adult mode    : {adult_mode}
 
-*Status*
-Bot uptime: {botUptime}
-Server uptime: {serverUptime}
-System: {os} {arch}, {cores} cores
-Load (1/5/15 min): {load}
-RAM: {ramUsed} / {ramTotal} ({ramPercent}%)
-Bot memory: {botMemory}
-Node: {node}
+--- *Status* ---
+Bot uptime    : {botUptime}
+Server uptime : {serverUptime}
+System        : {os} {arch}, {cores} cores
+RAM           : {ramUsed} / {ramTotal} ({ramPercent}%)
+Bot memory    : {botMemory}
+Node          : {node}
 
 ## Shown to everybody by {prefix}up. Same placeholders as [stats]; keep it free of anything that identifies the server.
 [status]
