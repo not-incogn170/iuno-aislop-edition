@@ -22,10 +22,12 @@
 ## ============================================================
 === *Iuno Scraper* ===
 Hi {name}! 👋
+```
 Role   : {role}
 Mode   : {mode}
 Uptime : {uptime}
 Date   : {date}
+```
 
 === *Menu* ===
 📖 {prefix}mn manga

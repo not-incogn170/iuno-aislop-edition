@@ -593,19 +593,23 @@ Update failed:
 ## {chats} {groups} {tracked} {banned} {mode} {adult_mode} + server info: {botUptime} {serverUptime} {os} {arch} {cores} {load} {ramUsed} {ramTotal} {ramPercent} {botMemory} {node}
 [stats]
 === *Stats* ===
-Chats         : {chats} ({groups} groups)
-Tracked manga : {tracked}
-Banned        : {banned}
-Mode          : {mode}
-Adult mode    : {adult_mode}
+```
+Chats     : {chats} ({groups} groups)
+Tracked   : {tracked}
+Banned    : {banned}
+Mode      : {mode}
+Adult     : {adult_mode}
+```
 
 --- *Status* ---
-Bot uptime    : {botUptime}
-Server uptime : {serverUptime}
-System        : {os} {arch}, {cores} cores
-RAM           : {ramUsed} / {ramTotal} ({ramPercent}%)
-Bot memory    : {botMemory}
-Node          : {node}
+```
+Bot up    : {botUptime}
+Server up : {serverUptime}
+System    : {os} {arch}, {cores} cores
+RAM       : {ramUsed} / {ramTotal} ({ramPercent}%)
+Bot mem   : {botMemory}
+Node      : {node}
+```
 
 ## Shown to everybody by {prefix}up. Same placeholders as [stats]; keep it free of anything that identifies the server.
 [status]
