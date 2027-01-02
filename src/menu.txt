@@ -89,7 +89,7 @@ Pick one:
   video, audio and original links
   {prefix}mn dl
 🖼 Sticker
-  make a sticker from a picture or video,
+  make a sticker from a picture, video or text,
   or turn a sticker back into an image
   {prefix}mn sticker
 🔎 Find Source
@@ -122,6 +122,9 @@ Back: {prefix}mn media
   has sound with this as the caption, or
   a picture while replying to an audio
   or voice note
+{prefix}brat <text>
+  make a text sticker, or reply to
+  a message with this
 {prefix}toimg
   reply to a sticker with this to get
   it back as an image (PNG)

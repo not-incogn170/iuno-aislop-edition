@@ -438,6 +438,14 @@ MAL news mentioning *{title}*
 [sticker_usage]
 Send a picture, video or GIF with {prefix}st as the caption, or reply to one with {prefix}st.
 
+[brat_usage]
+Usage: {prefix}brat <text>
+Makes a text sticker. You can also reply to a message with {prefix}brat.
+
+## {max} = longest allowed text
+[brat_too_long]
+That text is too long. Use {max} characters or less.
+
 [sticker_working]
 Making your sticker, please wait...
 

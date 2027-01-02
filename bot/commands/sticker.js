@@ -1,11 +1,31 @@
 const { makeSticker, makeAudioSticker, stickerToImage, MAX_VIDEO_SECONDS, MAX_AUDIO_SECONDS } = require('../../lib/sticker');
+const { renderBrat, MAX_CHARS } = require('../../lib/brat');
 const log = require('../../lib/log')('sticker');
 const { t } = require('../text');
 const { downloadMedia } = require('../media');
 const { MessageMedia } = require('../send');
-const { findStickerSource, findQuotedSticker, findQuotedAudio } = require('../messages');
+const { findStickerSource, findQuotedSticker, findQuotedAudio, quotedText } = require('../messages');
+const { PREFIX } = require('../config');
 
 module.exports = {
+  async brat(msg) {
+    // taken from the whole message, not args, so that line breaks are kept
+    const typed = msg.body.slice(PREFIX.length).trim().replace(/^\S+/, '').trim();
+    const text = typed || quotedText(msg.raw).trim();
+    if (!text) return msg.reply(t('brat_usage'));
+    if (Array.from(text).length > MAX_CHARS) return msg.reply(t('brat_too_long', { max: MAX_CHARS }));
+    await msg.status(t('sticker_working'));
+
+    try {
+      const webp = await makeSticker(await renderBrat(text), { animated: false });
+      await msg.reply(new MessageMedia('image/webp', webp.toString('base64')), { asSticker: true });
+    } catch (e) {
+      if (e.notReady) return msg.fail(t('sticker_not_ready'));
+      log.error('brat failed:', e.stack || e.message);
+      await msg.fail(t('sticker_fail'));
+    }
+  },
+
   async st(msg) {
     const source = findStickerSource(msg.raw);
     if (!source) return msg.reply(t('sticker_usage'));

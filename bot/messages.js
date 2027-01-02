@@ -24,6 +24,12 @@ function textOf(m) {
   return commandFromButton(msg) || captionOf(msg) || msg?.documentMessage?.caption || '';
 }
 
+// Text of the message being replied to.
+function quotedText(raw) {
+  const quoted = unwrap(raw.message)?.extendedTextMessage?.contextInfo?.quotedMessage;
+  return quoted ? captionOf(unwrap(quoted)) : '';
+}
+
 function findUrl(raw, typed) {
   const quoted = unwrap(raw.message)?.extendedTextMessage?.contextInfo?.quotedMessage;
   const text = [typed, quoted && captionOf(unwrap(quoted))].find((s) => s && URL_RE.test(s));
@@ -84,4 +90,4 @@ function findQuotedSticker(m) {
   };
 }
 
-module.exports = { unwrap, textOf, findUrl, findStickerSource, findQuotedSticker, findQuotedAudio };
+module.exports = { unwrap, textOf, quotedText, findUrl, findStickerSource, findQuotedSticker, findQuotedAudio };
